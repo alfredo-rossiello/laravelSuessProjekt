@@ -1,0 +1,12 @@
+Frontend:
+TODO: Oberfläche User registrierung
+TODO: Oberfläche User login
+TODO: Oberfläche für Anzeige der TODOs
+TODO: Oberfläche mit anpassen und hinzufügen und löschen der TODOs
+
+
+Backend:
+TODO: Datenbank verbindung herstellen
+TODO: Eingabedaten entgegen nehmen
+TODO: bei Login username und passwort überprüfen
+TODO: bei Registrierung überprüfen ob username schon vorhanden
