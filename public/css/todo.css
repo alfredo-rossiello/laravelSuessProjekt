@@ -1,0 +1,115 @@
+/* Padding zählt zur Breite der Elemente */
+* { 
+    box-sizing: border-box; 
+} 
+
+/* Grundschrift und Hintergrund */
+body { 
+    font-family: system-ui, sans-serif; 
+    background: #f3f4f6; 
+    margin: 0; 
+    color: #1f2937; 
+} 
+
+/* Zentrierter Inhaltsbereich */
+.container { 
+    max-width: 640px; 
+    margin: 2rem auto; 
+    padding: 0 1rem; 
+} 
+
+/* Abstand unter der Überschrift */
+h1 { margin: 0 0 1rem; } 
+
+/* weiße Karte */
+.karte { 
+    background: #fff; 
+    border-radius: 8px; 
+    padding: 1rem; 
+    margin-bottom: .75rem; 
+    box-shadow: 0 1px 3px rgba(0,0,0,.1); 
+}
+
+/* Elemente nebeneinander anordnen */
+.zeile { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: .5rem; 
+}
+
+/* Erledigte Aufgaben durchstreichen */
+.erledigt .titel { 
+    text-decoration: line-through; 
+    color: #9ca3af; 
+} 
+
+.titel { 
+    font-weight: 600; 
+}
+
+.beschreibung { 
+    margin: .25rem 0 0; 
+    color: #6b7280; 
+    font-size: .9rem; 
+} 
+
+/* Standard-Button */
+.btn { 
+    border: 0; 
+    border-radius: 6px; 
+    padding: .4rem .8rem; 
+    cursor: pointer; 
+    background: #2563eb; 
+    color: #fff; 
+    text-decoration: none; 
+    font-size: .9rem; 
+}
+
+.btn-grau { 
+    background: #6b7280; 
+}
+
+/* für den löschen button */
+.btn-rot { 
+    background: #dc2626; 
+}
+
+/* Button nebeneinander */
+.aktionen { 
+    display: flex; 
+    gap: .4rem; 
+}
+
+/* Entfernt Standardabstand der Formulare */
+.aktionen form { 
+    margin: 0; 
+} 
+
+label { 
+    display: block; 
+    margin: .75rem 0 .25rem; 
+    font-weight: 600; 
+}
+
+input[type=text], textarea { 
+    width: 100%; 
+    padding: .5rem; 
+    border: 1px solid #d1d5db; 
+    border-radius: 6px; 
+    font: inherit; 
+}
+
+.meldung { 
+    background: #d1fae5; 
+    color: #065f46; 
+    padding: .6rem 1rem; 
+    border-radius: 6px; 
+    margin-bottom: 1rem; 
+}
+
+.fehler { 
+    color: #b91c1c; 
+    font-size: .85rem; 
+    margin: .25rem 0 0; 
+}
