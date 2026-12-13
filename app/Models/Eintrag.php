@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class Eintrag extends Model
 {
     // Tabellenname muss gesetzt werden sonst wird der Klassenname genommen
-    // und in der plural gesetzt (also ein s wird angehängt für den englischen plural)
+    // und in den plural gesetzt (also ein s wird angehängt für den englischen plural)
     protected $table = 'eintraege';
 
     // Liste der Felder, die per Formular gesetzt werden dürfen

@@ -1,16 +1,24 @@
-<?php // Öffnet den PHP-Block (Hypertext Preprocessor)
+<?php
 
-use Illuminate\Support\Facades\Route; // Importiert die Route-Fassade zum Definieren von Adressen
-use App\Http\Controllers\EintragController; // Importiert den Controller, an den die Anfragen gehen
+use Illuminate\Support\Facades\Route; 
+use App\Http\Controllers\EintragController;
 
-Route::redirect('/', '/todos'); // Die Startseite leitet direkt auf die TODO-Liste weiter
+// die startseite leitet direkt an die seite /todos weiter
+Route::redirect('/', '/todos');
 
-Route::get('/todos', [EintragController::class, 'TODOsAnzeigen'])->name('todos.index'); // Liste aller Aufgaben anzeigen
-Route::get('/todos/erstellen', [EintragController::class, 'erstellen'])->name('todos.create'); // Formular zum Hinzufügen anzeigen
-Route::post('/todos', [EintragController::class, 'speichern'])->name('todos.store'); // Neue Aufgabe speichern
-Route::get('/todos/{eintrag}/bearbeiten', [EintragController::class, 'bearbeiten'])->name('todos.edit'); // Bearbeiten-Formular anzeigen
-Route::put('/todos/{eintrag}', [EintragController::class, 'aktualisieren'])->name('todos.update'); // Geänderte Aufgabe speichern
-Route::patch('/todos/{eintrag}/umschalten', [EintragController::class, 'umschalten'])->name('todos.toggle'); // Erledigt-Status umschalten
-Route::delete('/todos/{eintrag}', [EintragController::class, 'loeschen'])->name('todos.destroy'); // Aufgabe löschen
-
-Route::get('/register', [EintragController::class, 'register']); // Registrierungsseite (optional, noch ohne Logik)
+// Liste aller Aufgaben anzeigen
+Route::get('/todos', [EintragController::class, 'TODOsAnzeigen'])->name('todos.index'); 
+// Formular zum Hinzufügen anzeigen
+Route::get('/todos/erstellen', [EintragController::class, 'erstellen'])->name('todos.create'); 
+// Neue Aufgabe speichern
+Route::post('/todos', [EintragController::class, 'speichern'])->name('todos.store'); 
+// Bearbeiten-Formular anzeigen
+Route::get('/todos/{eintrag}/bearbeiten', [EintragController::class, 'bearbeiten'])->name('todos.edit'); 
+// Geänderte Aufgabe speichern
+Route::put('/todos/{eintrag}', [EintragController::class, 'aktualisieren'])->name('todos.update'); 
+// Erledigt-Status umschalten
+Route::patch('/todos/{eintrag}/umschalten', [EintragController::class, 'umschalten'])->name('todos.toggle'); 
+// Aufgabe löschen
+Route::delete('/todos/{eintrag}', [EintragController::class, 'loeschen'])->name('todos.destroy');
+// Registrierungsseite (optional, noch ohne Logik)
+Route::get('/register', [EintragController::class, 'register']); 

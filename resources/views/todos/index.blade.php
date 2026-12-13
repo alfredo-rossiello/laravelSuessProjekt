@@ -1,35 +1,70 @@
-@extends('layouts.app') {{-- Nutzt das gemeinsame Seitenlayout --}}
+{{-- Nutzt das gemeinsame Seitenlayout --}}
+@extends('layouts.app')
 
-@section('ueberschrift', 'Meine TODO-Liste') {{-- Setzt die Überschrift im Layout --}}
+@section('ueberschrift', 'Meine TODO-Liste')
 
-@section('inhalt') {{-- Beginn des Inhaltsbereichs --}}
-    <p><a class="btn" href="{{ route('todos.create') }}">+ Neue Aufgabe</a></p> {{-- Link zum Formular für neue Aufgaben --}}
+@section('inhalt')
+    {{-- Link zum Formular für neue Aufgaben --}}
+    <p><a class="btn" href="{{ route('todos.create') }}">Neue Aufgabe</a></p>
 
-    @forelse ($eintraege as $eintrag) {{-- Schleife über alle Einträge; @empty greift bei leerer Liste --}}
-        <div class="karte {{ $eintrag->erledigt ? 'erledigt' : '' }}"> {{-- Karte; Klasse "erledigt" wenn Aufgabe fertig --}}
-            <div class="zeile"> {{-- Zeile mit Text links und Schaltflächen rechts --}}
-                <div> {{-- Textbereich --}}
-                    <div class="titel">{{ $eintrag->titel }}</div> {{-- Titel (automatisch gegen Schadcode escaped) --}}
-                    @if ($eintrag->beschreibung) {{-- Beschreibung nur anzeigen, wenn vorhanden --}}
-                        <p class="beschreibung">{{ $eintrag->beschreibung }}</p> {{-- Beschreibungstext --}}
-                    @endif {{-- Ende der Beschreibungsprüfung --}}
-                </div> {{-- Ende Textbereich --}}
-                <div class="aktionen"> {{-- Bereich für die Schaltflächen --}}
-                    <form method="POST" action="{{ route('todos.toggle', $eintrag) }}"> {{-- Formular zum Umschalten des Status --}}
-                        @csrf {{-- Schutz vor Cross-Site-Request-Forgery (CSRF) --}}
-                        @method('PATCH') {{-- Simuliert die HTTP-Methode PATCH --}}
-                        <button class="btn btn-grau" type="submit">{{ $eintrag->erledigt ? 'Öffnen' : 'Erledigt' }}</button> {{-- Beschriftung je nach Status --}}
-                    </form> {{-- Ende Umschalt-Formular --}}
-                    <a class="btn" href="{{ route('todos.edit', $eintrag) }}">Bearbeiten</a> {{-- Link zum Bearbeiten --}}
-                    <form method="POST" action="{{ route('todos.destroy', $eintrag) }}" onsubmit="return confirm('Wirklich löschen?')"> {{-- Löschformular mit Rückfrage --}}
-                        @csrf {{-- Schutz vor Cross-Site-Request-Forgery (CSRF) --}}
-                        @method('DELETE') {{-- Simuliert die HTTP-Methode DELETE --}}
-                        <button class="btn btn-rot" type="submit">Löschen</button> {{-- Löschen-Schaltfläche --}}
-                    </form> {{-- Ende Löschformular --}}
-                </div> {{-- Ende Schaltflächenbereich --}}
-            </div> {{-- Ende der Zeile --}}
-        </div> {{-- Ende der Karte --}}
-    @empty {{-- Wird angezeigt, wenn keine Einträge existieren --}}
-        <div class="karte">Noch keine Aufgaben vorhanden.</div> {{-- Hinweis bei leerer Liste --}}
-    @endforelse {{-- Ende der Schleife --}}
-@endsection {{-- Ende des Inhaltsbereichs --}}
+    {{-- Schleife über alle Einträge; @empty greift bei leerer Liste --}}
+    @forelse ($eintraege as $eintrag)
+
+        {{-- Karte; Klasse "erledigt" wenn Aufgabe fertig --}}
+        <div class="karte {{ $eintrag->erledigt ? 'erledigt' : '' }}">
+            <div class="zeile"> 
+                <div>
+
+                    {{-- Titel (automatisch gegen Schadcode escaped) --}}
+                    <div class="titel">
+                        {{ $eintrag->titel }}
+                    </div>
+
+                    {{-- Beschreibung nur anzeigen, wenn vorhanden --}}
+                    @if ($eintrag->beschreibung)
+                        <p class="beschreibung">
+                            {{ $eintrag->beschreibung }}
+                        </p>
+                    @endif
+
+                </div>
+
+                <div class="aktionen">
+
+                    {{-- Formular zum Umschalten des Status --}}
+                    <form method="POST" action="{{ route('todos.toggle', $eintrag) }}">
+                        @csrf 
+
+                        {{-- wird gebraucht weil html-formulare nur get und post unterstützen-- }}
+                        @method('PATCH')
+                        <button class="btn btn-grau" type="submit">
+                            {{ $eintrag->erledigt ? 'Öffnen' : 'Erledigt' }}
+                        </button>
+                    </form> 
+                    
+                    <a class="btn" href="{{ route('todos.edit', $eintrag) }}">
+                        Bearbeiten
+                    </a>
+
+                    {{-- Löschformular mit Rückfrage --}}
+                    <form method="POST" action="{{ route('todos.destroy', $eintrag) }}" onsubmit="return confirm('Wirklich löschen?')"> 
+                        @csrf
+                        {{-- Simuliert die HTTP-Methode DELETE --}}
+                        @method('DELETE')
+                        <button class="btn btn-rot" type="submit">
+                            Löschen
+                        </button>
+                    </form>
+
+                </div>
+            </div> 
+        </div> 
+
+    {{-- Wird angezeigt, wenn keine Einträge existieren --}}
+    @empty 
+        <div class="karte">
+            Noch keine Aufgaben vorhanden.
+        </div>
+    @endforelse
+
+@endsection 
