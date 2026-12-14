@@ -35,7 +35,7 @@
                     <form method="POST" action="{{ route('todos.toggle', $eintrag) }}">
                         @csrf 
 
-                        {{-- wird gebraucht weil html-formulare nur get und post unterstützen-- }}
+                        {{-- wird gebraucht weil html-formulare nur get und post unterstützen --}}
                         @method('PATCH')
                         <button class="btn btn-grau" type="submit">
                             {{ $eintrag->erledigt ? 'Öffnen' : 'Erledigt' }}
